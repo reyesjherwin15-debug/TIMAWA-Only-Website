@@ -1,8 +1,8 @@
 {
   "_readme": "The build that is live. pwa.js compares this with the build a device last applied; they differ only when a release needs the member to update, so nothing is shown otherwise. Bump 'version' with every release that changes the icon, the launch screen or the app shell. requiresReinstall:true means the installed icon/manifest changed (phones only re-read it on an app update). announceOnFirstRun:true also prompts devices that have never stored a version — use it when members who installed before this feature existed still need the change.",
-  "version": "1.10.56",
+  "version": "1.10.57",
   "requiresReinstall": false,
   "announceOnFirstRun": true,
-  "title": "Freedom Wall fixed, bigger word packs",
-  "message": "Pinning a note and posting a photo work again, and the @mention list shows up while writing. Who's the Impostor now has 50 words in every pack, with no word repeated across packs."
+  "title": "A cleaner TIMAWA on every screen",
+  "message": "The top bar, cards, buttons and forms now share one calmer look that follows whichever theme you picked, and spacing adjusts itself on phones, tablets and desktops. Every page and feature is exactly where it was."
 }

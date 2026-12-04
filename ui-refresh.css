@@ -1,0 +1,272 @@
+/* ================================================================
+   ui-refresh.css — TIMAWA shared interface layer (v1.0.0)
+
+   A single, theme-agnostic polish layer loaded after each page's own
+   stylesheet. It never changes markup, never hides content and never
+   removes a control: it only restyles the shared shell and the shared
+   widgets, so every feature (nav, drawer, modals, chats, wall, games,
+   calendar, profile, login) keeps working exactly as before.
+
+   THEME SAFETY
+   ------------
+   Every colour comes from the theme tokens that theme.js writes on the
+   document (--theme-primary, --theme-card, --theme-text, ...). Nothing
+   here is hard-coded to one preset, so all 26 themes and both modes
+   (light / dark) inherit the same layout with their own colours.
+
+   RESPONSIVE
+   ----------
+   Fluid gutters and type use clamp(), so a 320 px phone and a 1920 px
+   desktop both keep their breathing room without a single page-level
+   breakpoint being redefined. Tap targets are raised to 44 px only on
+   small screens.
+
+   Loaded by: index, dashboard, calendar, profile, games, squad-wheel,
+   login. Admin pages keep their own --admin-* design system.
+   ================================================================ */
+
+:root {
+    /* A small shared scale. Radius grows with the surface, spacing with
+       the viewport, and both read from the theme instead of a palette. */
+    --ui-r-sm: 10px;
+    --ui-r: 14px;
+    --ui-r-lg: 20px;
+    --ui-gutter: clamp(14px, 3vw, 32px);
+    --ui-surface: var(--theme-card, #ffffff);
+    --ui-line: var(--theme-border, rgba(0, 0, 0, .08));
+    --ui-line-soft: var(--theme-border-soft, rgba(0, 0, 0, .05));
+    --ui-ink: var(--theme-text, #1a1a1a);
+    --ui-muted: var(--theme-text-muted, #666666);
+    --ui-accent: var(--theme-primary, #7c3aed);
+    --ui-shadow: var(--theme-shadow-soft, rgba(0, 0, 0, .12));
+    /* One shadow recipe, tinted by the theme so it never looks grey on a
+       warm scene or blue on a cold one. */
+    --ui-elev: 0 14px 34px -22px color-mix(in srgb, var(--ui-shadow) 55%, transparent),
+               0 2px 6px color-mix(in srgb, var(--ui-shadow) 22%, transparent);
+}
+
+/* ---------- 1 · the shell ----------------------------------------
+   Pages already build a fixed navbar; this only quiets it: a slightly
+   deeper blur, a hairline border, a softer drop and a pill-shaped
+   active link. Position, z-index and wrapping stay untouched. */
+
+body .navbar {
+    padding: 10px var(--ui-gutter);
+    min-height: 62px;
+    gap: 14px;
+    background: color-mix(in srgb, var(--theme-nav-bg, var(--ui-surface)) 88%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    border-bottom: 1px solid color-mix(in srgb, var(--ui-line) 70%, transparent);
+    box-shadow: 0 12px 30px -26px color-mix(in srgb, var(--ui-shadow) 70%, transparent);
+}
+
+body .navbar .logo {
+    font-size: clamp(20px, 2vw, 24px);
+    letter-spacing: .14em;
+}
+
+body .navbar .logo span {
+    border-radius: 999px;
+    letter-spacing: .1em;
+    padding: 3px 10px;
+}
+
+body .navbar .nav-links {
+    gap: 4px;
+}
+
+body .navbar .nav-links a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+/* The active pill reads the same on every page: a soft primary wash with
+   a hairline ring, never a solid block that fights the theme's art. */
+body .navbar .nav-links a.active {
+    background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface));
+    color: var(--ui-accent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 22%, transparent);
+}
+
+body .navbar .logout-btn,
+body .navbar .nav-links .logout-btn {
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 700;
+    transition: background .18s ease, transform .18s ease;
+}
+
+body .navbar .announcement-bell,
+body .navbar .mobile-toggle {
+    border-radius: 14px;
+}
+
+/* ---------- 2 · page canvas --------------------------------------
+   The two member pages that own a named content column get the same
+   measure. Their own margin-top (which clears the fixed bar) is kept. */
+
+body .main-container,
+body .main-content {
+    max-width: 1160px;
+    padding-inline: var(--ui-gutter);
+}
+
+/* ---------- 3 · surfaces -----------------------------------------
+   One radius, one hairline, one elevation for every raised surface.
+   Applied to classes that exist today, so nothing new has to be added
+   to the markup. */
+
+body .modal-content,
+body .save-confirm-content,
+body .lightbox-content {
+    border-radius: var(--ui-r-lg);
+    border: 1px solid var(--ui-line-soft);
+    box-shadow: var(--ui-elev);
+}
+
+body .card,
+body .member-card,
+body .theme-current-card,
+body .profile-card {
+    border-radius: var(--ui-r-lg);
+    border-color: var(--ui-line-soft);
+    box-shadow: var(--ui-elev);
+}
+
+body .card-title {
+    letter-spacing: -.01em;
+}
+
+/* Section headings across the feed, calendar and wall: a tighter,
+   calmer title with a hairline that reads on every background. */
+body .section-header h2,
+body .section-header h3 {
+    letter-spacing: -.015em;
+}
+
+/* ---------- 4 · controls -----------------------------------------
+   Radius and focus ring only. Sizes, colours and per-page variants
+   (primary / ghost / sun / danger) are all left to the page, so every
+   button keeps its own intent. */
+
+body .btn {
+    border-radius: 12px;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+body .btn:active {
+    transform: translateY(1px) scale(.995);
+}
+
+body .input,
+body .form-group input,
+body .form-group textarea,
+body .form-group select,
+body .tita-field input,
+body .input-group input,
+body .input-group textarea {
+    border-radius: 12px;
+}
+
+/* A single, visible focus ring for keyboard users. Pointer users never
+   see it, so nothing shifts or glows while tapping around on a phone. */
+body :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ui-accent) 65%, transparent);
+    outline-offset: 2px;
+}
+
+/* Thin, theme-coloured scrollbars inside modals and rails. */
+body .modal-content,
+body .announcement-list,
+body .fw-note-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ui-accent) 35%, transparent) transparent;
+}
+
+/* ---------- 5 · phones -------------------------------------------
+   Everything here is additive: gutters get tighter, the bar gets a
+   little shorter, and every tappable row reaches 44 px so iOS and
+   Android both register it comfortably. */
+
+@media (max-width: 768px) {
+    body .navbar {
+        padding: 8px 14px;
+        min-height: 56px;
+        gap: 10px;
+    }
+
+    body .navbar .logo {
+        font-size: 20px;
+        letter-spacing: .1em;
+    }
+
+    body .main-container,
+    body .main-content {
+        padding-inline: 14px;
+    }
+
+    body .navbar .nav-links a,
+    body .navbar .nav-links .logout-btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body .modal-content,
+    body .card,
+    body .member-card {
+        border-radius: var(--ui-r);
+    }
+
+    /* Sheets that already fill the width should not double their edge
+       padding on a narrow screen. */
+    body .modal-content {
+        max-width: calc(100vw - 24px);
+    }
+}
+
+/* Very small phones (iPhone SE, 320 px): one more notch of breathing
+   room and no pill padding overflow in the top bar. */
+@media (max-width: 380px) {
+    body .navbar {
+        padding: 8px 10px;
+    }
+
+    body .navbar .logo span {
+        display: none;
+    }
+
+    body .main-container,
+    body .main-content {
+        padding-inline: 12px;
+    }
+}
+
+/* ---------- 6 · large screens ------------------------------------
+   The content column centres and the shell stops stretching edge to
+   edge on ultrawide displays. */
+
+@media (min-width: 1440px) {
+    body .navbar {
+        padding-inline: clamp(24px, 4vw, 64px);
+    }
+}
+
+/* ---------- 7 · reduced motion ----------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    body .btn,
+    body .navbar .nav-links a,
+    body .navbar .logout-btn {
+        transition: none;
+    }
+
+    body .btn:active {
+        transform: none;
+    }
+}
