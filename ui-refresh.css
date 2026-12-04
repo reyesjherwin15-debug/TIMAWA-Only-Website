@@ -257,7 +257,95 @@ body .fw-note-scroll {
     }
 }
 
-/* ---------- 7 · reduced motion ----------------------------------- */
+/* ---------- 7 · concept layouts ----------------------------------
+   The approved screens kept the same controls but rearranged three of
+   them. Each block below is scoped by a selector that only exists on
+   that page, so no other screen inherits it and no handler moves. */
+
+/* 7a · Calendar — the month and the birthdays/events agenda sit side by
+   side on desktop, so the month keeps its height while the list scrolls
+   beside it. Phones keep the original single column. */
+@media (min-width: 1024px) {
+    body .main-content:has(> .calendar-wrapper) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 336px;
+        gap: 22px;
+        align-items: start;
+    }
+
+    body .main-content:has(> .calendar-wrapper) > * {
+        grid-column: 1 / -1;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    body .main-content:has(> .calendar-wrapper) > .calendar-wrapper {
+        grid-column: 1;
+    }
+
+    body .main-content:has(> .calendar-wrapper) > .list-section {
+        grid-column: 2;
+        position: sticky;
+        top: 82px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* 7b · Profile — the ID card becomes a cover: a theme-gradient band with
+   the avatar overlapping its lower edge, the same arrangement as the
+   approved board. Name, role, bio, status and the photo picker all stay
+   exactly where they were, just below the band. */
+body .profile-left > .profile-card {
+    max-width: 100%;
+    padding: 0 clamp(18px, 3vw, 28px) 24px;
+    overflow: hidden;
+    text-align: center;
+}
+
+body .profile-left > .profile-card::before {
+    content: "";
+    display: block;
+    height: clamp(92px, 13vw, 124px);
+    margin: 0 calc(-1 * clamp(18px, 3vw, 28px));
+    background: var(--theme-gradient, linear-gradient(135deg, var(--ui-accent), var(--ui-accent)));
+}
+
+body .profile-left > .profile-card .profile-avatar {
+    width: clamp(104px, 12vw, 126px);
+    height: clamp(104px, 12vw, 126px);
+    margin: calc(-1 * clamp(52px, 6vw, 63px)) auto 14px;
+    border-width: 5px;
+    border-color: var(--theme-card, #ffffff);
+    position: relative;
+    z-index: 1;
+}
+
+/* 7c · Games — the three-mode switch reads as a row of hub cards, which
+   is how the approved board presented the packs. The tabs keep their
+   ids, order and click handlers; only the surface and padding change. */
+body .switch {
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+body .switch button {
+    background: var(--theme-card, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--ui-line) 80%, transparent);
+    border-radius: 18px;
+    padding: 16px 10px;
+    box-shadow: var(--ui-elev);
+}
+
+body .switch button.on {
+    border-color: transparent;
+    box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--ui-accent) 65%, transparent);
+}
+
+/* ---------- 8 · reduced motion ----------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
     body .btn,
