@@ -576,9 +576,8 @@
 
         chain.then(function (media) {
             var now = new Date();
-            return db.collection('freedomNotes').add({
+            var doc = {
                 text: text,
-                mentions: mentioned,
                 imageUrl: media ? media.url : '',
                 imagePublicId: media ? media.publicId : '',
                 authorUid: me ? me.uid : '',
@@ -588,7 +587,11 @@
                 createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                 expiresAt: firebase.firestore.Timestamp.fromDate(
                     new Date(now.getTime() + CFG.ttlDays * 86400000))
-            });
+            };
+            // Only write the field when there is something to write: an older
+            // ruleset without `mentions` still accepts every plain note.
+            if (mentioned.length) doc.mentions = mentioned;
+            return db.collection('freedomNotes').add(doc);
         }).then(function (ref) {
             pending = ref.id;
             busy = false;

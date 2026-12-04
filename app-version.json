@@ -1,8 +1,8 @@
 {
   "_readme": "The build that is live. pwa.js compares this with the build a device last applied; they differ only when a release needs the member to update, so nothing is shown otherwise. Bump 'version' with every release that changes the icon, the launch screen or the app shell. requiresReinstall:true means the installed icon/manifest changed (phones only re-read it on an app update). announceOnFirstRun:true also prompts devices that have never stored a version — use it when members who installed before this feature existed still need the change.",
-  "version": "1.10.55",
+  "version": "1.10.56",
   "requiresReinstall": false,
   "announceOnFirstRun": true,
-  "title": "Mentions and notification redirects",
-  "message": "Tapping a notification opens the exact item and keeps it in view, and a direct message now opens once instead of stalling. The @mention list works in the quick note again, Freedom Wall notes can mention members too, and your new chat message stays at the bottom where it was sent."
+  "title": "Freedom Wall fixed, bigger word packs",
+  "message": "Pinning a note and posting a photo work again, and the @mention list shows up while writing. Who's the Impostor now has 50 words in every pack, with no word repeated across packs."
 }
