@@ -402,7 +402,31 @@ html[data-timawa-mode="dark"] .fw-sheet.fw-sheet-note[data-c="6"] { --n1: #efd2b
     border: 2px solid rgba(255, 255, 255, .8);
 }
 
-.fw-note.has-img .fw-text { max-height: 44px; -webkit-line-clamp: 3; }
+/* A note that carries a photo becomes a portrait card: the caption keeps
+   two lines at the top and the picture fills everything below it as a
+   roughly 4:3 preview, instead of the thin 30% strip it used to be. */
+.fw-note.has-img {
+    aspect-ratio: 4 / 5;
+}
+
+.fw-note.has-img .fw-text {
+    max-height: 34px;
+    -webkit-line-clamp: 2;
+}
+
+.fw-note.has-img .fw-thumb {
+    left: 8px;
+    right: 8px;
+    top: 78px;
+    bottom: 8px;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* The ruled line lives where the photo now sits. */
+.fw-note.has-img::after {
+    display: none;
+}
 
 .fw-ago {
     position: absolute;

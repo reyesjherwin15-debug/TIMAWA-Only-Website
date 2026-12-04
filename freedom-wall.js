@@ -108,7 +108,9 @@
         if (!url || url.indexOf('res.cloudinary.com') < 0 || url.indexOf('/upload/') < 0) return url;
         var after = url.split('/upload/')[1] || '';
         if (/^[a-z]_/.test(after) || /^[a-z]+,[a-z]/.test(after)) return url;
-        return url.replace('/upload/', '/upload/w_360,h_360,c_fill,q_auto:good,f_auto/');
+        // 4:3 matches the portrait note's preview box, so the thumbnail is
+        // cropped for the shape it is actually drawn in.
+        return url.replace('/upload/', '/upload/w_480,h_360,c_fill,q_auto:good,f_auto/');
     }
 
     function ago(ms) {

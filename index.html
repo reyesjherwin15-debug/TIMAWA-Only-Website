@@ -88,7 +88,7 @@
         html.t-themed .loading-overlay.t-splash.active { opacity: 1; pointer-events: auto; }
     </style>
     <link rel="stylesheet" href="theme.css?v=1.17.30" />
-    <link rel="stylesheet" href="freedom-wall.css?v=1.6.2" />
+    <link rel="stylesheet" href="freedom-wall.css?v=1.6.3" />
     <link rel="stylesheet" href="stories.css?v=1.13.0" />
     <script src="theme.js?v=1.41.54"></script>
 
@@ -2717,7 +2717,7 @@
         ::-webkit-scrollbar-thumb { background: var(--theme-gradient); border-radius: 10px; }
     </style>
     <link rel="stylesheet" href="mobile-nav.css?v=1.2.0" />
-    <link rel="stylesheet" href="ui-refresh.css?v=1.1.1" />
+    <link rel="stylesheet" href="ui-refresh.css?v=1.2.2" />
     <link rel="stylesheet" href="tita-panel.css?v=2.3.0" />
     <link rel="stylesheet" href="quick-snap.css?v=3.5.0" />
     <link rel="stylesheet" href="launch.css?v=1.9.7" />
@@ -2872,6 +2872,41 @@
         </div>
         <div class="hero-image">
             <div class="image-placeholder"><img src="images/Group_pic.jpeg" alt="" /></div>
+        </div>
+    </section>
+
+    <!-- Today: the sync's next event, the next birthday and the wall counter,
+         each one read from real data (events collection, member profiles, the
+         live counters below). Empty collections render as empty states. -->
+    <section class="today-section" aria-label="Today at TIMAWA">
+        <div class="today-card" id="todayCard" hidden>
+            <div class="today-head">
+                <div>
+                    <span class="today-eyebrow">Today at TIMAWA</span>
+                    <h2>Here's what's coming up</h2>
+                </div>
+                <span class="today-date" id="todayDate"></span>
+            </div>
+            <div class="today-grid">
+                <a class="today-tile" href="calendar.html">
+                    <span class="today-icon"><i class="fas fa-calendar-day" aria-hidden="true"></i></span>
+                    <span class="today-label">Next event</span>
+                    <strong class="today-value" id="todayEventValue">Checking the calendar…</strong>
+                    <span class="today-note" id="todayEventNote"></span>
+                </a>
+                <a class="today-tile" href="profile.html">
+                    <span class="today-icon"><i class="fas fa-birthday-cake" aria-hidden="true"></i></span>
+                    <span class="today-label">Next birthday</span>
+                    <strong class="today-value" id="todayBirthdayValue">—</strong>
+                    <span class="today-note" id="todayBirthdayNote"></span>
+                </a>
+                <a class="today-tile" href="#freedom-wall">
+                    <span class="today-icon"><i class="fas fa-thumbtack" aria-hidden="true"></i></span>
+                    <span class="today-label">On the wall</span>
+                    <strong class="today-value" id="todayWallValue">—</strong>
+                    <span class="today-note" id="todayWallNote"></span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -9369,8 +9404,9 @@ function startHighlightReply(commentId, authorName) {
         </div>
     </div>
 
-    <script src="freedom-wall.js?v=1.5.5"></script>
+    <script src="freedom-wall.js?v=1.5.6"></script>
     <script src="quick-snap.js?v=3.6.1" defer></script>
     <script src="avatar-fallback.js?v=1.0.0" defer></script>
+    <script src="concept-widgets.js?v=1.0.0" defer></script>
 </body>
 </html>

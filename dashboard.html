@@ -7466,7 +7466,7 @@
         }
     </style>
     <link rel="stylesheet" href="mobile-nav.css?v=1.2.0" />
-    <link rel="stylesheet" href="ui-refresh.css?v=1.1.1" />
+    <link rel="stylesheet" href="ui-refresh.css?v=1.2.2" />
     <link rel="stylesheet" href="tita-panel.css?v=2.3.0" />
     <link rel="stylesheet" href="quick-snap.css?v=3.5.0" />
     <link rel="stylesheet" href="launch.css?v=1.9.7" />
@@ -7642,6 +7642,10 @@
             </div>
         </div>
 
+        <!-- Feed column: highlights + the members/chats/activity tabs. The
+             wrapper only groups what was already here so the right rail can
+             sit beside it on desktop; no section, tab or handler moved. -->
+        <div class="dash-feed">
         <section class="highlights-section">
             <div class="section-header">
                 <h2>
@@ -7790,6 +7794,25 @@
                 </div>
             </div>
         </section>
+        </div>
+
+        <!-- Right rail: next event, the three nearest birthdays and who is
+             online right now. Filled by concept-widgets.js from the events
+             collection, the member cache and presence.js. -->
+        <aside class="dash-rail" id="dashRail" aria-label="Squad at a glance" hidden>
+            <section class="rail-card">
+                <h3><i class="fas fa-calendar-day" aria-hidden="true"></i> Up next</h3>
+                <div class="rail-body" id="railEvent"></div>
+            </section>
+            <section class="rail-card">
+                <h3><i class="fas fa-birthday-cake" aria-hidden="true"></i> Birthdays soon</h3>
+                <div class="rail-body" id="railBirthdays"></div>
+            </section>
+            <section class="rail-card">
+                <h3><i class="fas fa-circle" aria-hidden="true"></i> Online now</h3>
+                <div class="rail-body" id="railOnline"></div>
+            </section>
+        </aside>
     </div>
 
     <!-- ===== NEW MESSAGE MODAL ===== -->
@@ -18209,5 +18232,6 @@ function startReplyTo(commentId, authorName) {
     <script src="deep-links.js?v=1.0.3" defer></script>
     <script src="pwa.js?v=1.5.14" defer></script>
     <script src="avatar-fallback.js?v=1.0.0" defer></script>
+    <script src="concept-widgets.js?v=1.0.0" defer></script>
 </body>
 </html>

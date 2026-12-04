@@ -345,7 +345,419 @@ body .switch button.on {
     box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--ui-accent) 65%, transparent);
 }
 
-/* ---------- 8 · reduced motion ----------------------------------- */
+/* ---------- 8 · data widgets -------------------------------------
+   Home's Today card and the Dashboard rail. Both are painted by
+   concept-widgets.js from real documents; the rules here only give them
+   the same surface, radius and rhythm as the rest of the shell. */
+
+body .today-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 8px;
+    position: relative;
+    z-index: 1;
+}
+
+body .today-card {
+    background: var(--theme-card, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--ui-line) 80%, transparent);
+    border-radius: var(--ui-r-lg);
+    box-shadow: var(--ui-elev);
+    padding: clamp(18px, 2.4vw, 26px);
+}
+
+body .today-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+body .today-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ui-accent);
+    margin-bottom: 4px;
+}
+
+body .today-head h2 {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    color: var(--ui-ink);
+}
+
+body .today-date {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ui-muted);
+}
+
+body .today-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body .today-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: var(--ui-r);
+    background: color-mix(in srgb, var(--ui-accent) 5%, var(--theme-card, #ffffff));
+    border: 1px solid color-mix(in srgb, var(--ui-line) 65%, transparent);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s ease, border-color .16s ease;
+}
+
+body .today-tile:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--ui-accent) 35%, transparent);
+}
+
+body .today-icon {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+    color: var(--ui-accent);
+}
+
+body .today-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+}
+
+body .today-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ui-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .today-note {
+    font-size: 12px;
+    color: var(--ui-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Dashboard: feed column + a 312 px rail on desktop. The rail is the only
+   new grid item; the two existing sections sit in the feed wrapper. */
+@media (min-width: 1100px) {
+    body .main-container:has(> .dash-rail) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 312px;
+        column-gap: 22px;
+        align-items: start;
+    }
+
+    body .main-container:has(> .dash-rail) > * {
+        min-width: 0;
+    }
+
+    body .main-container:has(> .dash-rail) > #storiesMount,
+    body .main-container:has(> .dash-rail) > .hero-banner {
+        grid-column: 1 / -1;
+    }
+
+    body .main-container:has(> .dash-rail) > .dash-feed {
+        grid-column: 1;
+    }
+
+    body .main-container:has(> .dash-rail) > .dash-rail {
+        grid-column: 2;
+        margin-top: 0;
+        position: sticky;
+        top: 84px;
+    }
+}
+
+/* Below the rail breakpoint the three cards would sit under a very long
+   feed, so they move up to directly under the welcome banner. */
+@media (max-width: 1099px) {
+    body .main-container:has(> .dash-rail) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body .main-container:has(> .dash-rail) > .dash-rail {
+        order: 1;
+        margin-top: 0;
+        margin-bottom: 22px;
+    }
+
+    body .main-container:has(> .dash-rail) > .dash-feed {
+        order: 2;
+    }
+}
+
+body .dash-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+body .rail-card {
+    background: var(--theme-card, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--ui-line) 80%, transparent);
+    border-radius: var(--ui-r-lg);
+    box-shadow: var(--ui-elev);
+    padding: 16px 16px 14px;
+}
+
+body .rail-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+}
+
+body .rail-card h3 i {
+    font-size: 12px;
+    color: var(--ui-accent);
+}
+
+body .rail-event {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 8px;
+    margin: -4px -4px 6px;
+    border-radius: var(--ui-r-sm);
+    transition: background .16s ease;
+}
+
+body .rail-event:hover {
+    background: color-mix(in srgb, var(--ui-accent) 7%, transparent);
+}
+
+body .rail-event-date {
+    flex: 0 0 auto;
+    width: 44px;
+    padding: 6px 0;
+    border-radius: 12px;
+    text-align: center;
+    background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+    color: var(--ui-accent);
+    line-height: 1.05;
+}
+
+body .rail-event-day {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+body .rail-event-month {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+body .rail-event-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+body .rail-event-info strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ui-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .rail-event-info span {
+    font-size: 12px;
+    color: var(--ui-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ui-accent);
+    text-decoration: none;
+}
+
+body .rail-person {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px;
+    margin: 0 -6px;
+    border-radius: var(--ui-r-sm);
+    text-decoration: none;
+    color: inherit;
+    transition: background .16s ease;
+}
+
+body .rail-person:hover {
+    background: color-mix(in srgb, var(--ui-accent) 7%, transparent);
+}
+
+body .rail-avatar {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+    color: var(--ui-accent);
+}
+
+body .rail-person-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+body .rail-person-info strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ui-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .rail-person-info span {
+    font-size: 11.5px;
+    color: var(--ui-muted);
+}
+
+body .rail-online-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+}
+
+body .rail-online-head strong {
+    font-size: 12.5px;
+    color: var(--ui-ink);
+}
+
+body .rail-online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, .16);
+}
+
+body .rail-online-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body .rail-chip {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ui-ink);
+    background: color-mix(in srgb, var(--ui-accent) 9%, transparent);
+}
+
+body .rail-chip-more {
+    color: var(--ui-muted);
+    background: transparent;
+    border: 1px dashed color-mix(in srgb, var(--ui-line) 90%, transparent);
+}
+
+body .rail-empty {
+    font-size: 12px;
+    color: var(--ui-muted);
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    body .today-section {
+        padding: 0 18px 4px;
+    }
+
+    body .today-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body .today-value,
+    body .today-note {
+        white-space: normal;
+    }
+}
+
+/* ---------- 9 · density ------------------------------------------
+   Three places used to reserve more space than their content needed.
+   Each fix is measured: the hero drops from a fixed 80vh to a range,
+   the month cells lose 16 px of dead row height, and the empty
+   highlights panel stops padding itself to twice its content. */
+
+body .hero {
+    min-height: clamp(420px, 56vh, 620px);
+}
+
+@media (max-width: 900px) {
+    body .hero {
+        min-height: 0;
+        padding-top: 76px;
+        padding-bottom: 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    body .calendar-wrapper .fc-daygrid-day-frame {
+        min-height: 72px;
+    }
+}
+
+body .highlights-carousel-slide .empty-state {
+    padding: 24px 12px;
+}
+
+/* ---------- 10 · reduced motion ----------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
     body .btn,
