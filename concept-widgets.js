@@ -296,22 +296,83 @@
         rail.hidden = false;
     }
 
+    /* ---------- Profile · stat row ---------- */
+
+    function fieldValue(id) {
+        var el = $(id);
+        return el && typeof el.value === 'string' ? el.value.trim() : '';
+    }
+
+    function birthdayText(raw) {
+        if (!raw) return '';
+        var parts = raw.split('-');
+        if (parts.length !== 3) return raw;
+        var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(date.getTime())) return raw;
+        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function locationText() {
+        var select = $('location') || $('locationSelect');
+        if (select && select.value && select.value !== 'custom') {
+            var option = select.options[select.selectedIndex];
+            var label = option ? option.textContent.replace(/📍\s*/g, '').trim() : '';
+            if (label) return label;
+        }
+        return fieldValue('customLocation');
+    }
+
+    function renderProfileStats() {
+        if (!$('profileStats')) return;
+        var set = function (id, value) {
+            var el = $(id);
+            if (el) el.textContent = value || '—';
+        };
+        set('statBirthday', birthdayText(fieldValue('birthday')));
+        set('statLocation', locationText());
+        set('statOccupation', fieldValue('occupation'));
+    }
+
     function renderAll() {
         renderTodayCard();
         renderRail();
+        renderProfileStats();
     }
 
     /* ---------- boot ---------- */
 
     function boot() {
-        if (!$('todayCard') && !$('dashRail')) return;
+        if (!$('todayCard') && !$('dashRail') && !$('profileStats')) return;
 
         renderAll();
-        loadEvents();
+        if ($('todayCard') || $('dashRail')) loadEvents();
 
-        /* Members arrive from their own listener and presence ticks in
-           later; a few quiet re-reads pick both up without a timer loop. */
-        [500, 1600, 3500].forEach(function (ms) { setTimeout(renderAll, ms); });
+        /* The profile form is filled after auth resolves; keep the row in
+           step with the fields instead of waiting for a save. */
+        ['birthday', 'occupation', 'customLocation', 'location', 'locationSelect']
+            .forEach(function (id) {
+                var el = $(id);
+                if (!el) return;
+                el.addEventListener('input', renderProfileStats);
+                el.addEventListener('change', renderProfileStats);
+            });
+
+        /* Members arrive from their own listener, presence ticks in later
+           and the profile form is filled after auth resolves; a few quiet
+           re-reads pick all three up without a timer loop. */
+        [500, 1600, 3500, 6000, 10000].forEach(function (ms) { setTimeout(renderAll, ms); });
+
+        /* Saving also writes the fields from JS, which fires no input
+           event, so the row re-reads once the save has landed. */
+        var form = document.querySelector('.profile-form');
+        if (form) {
+            form.addEventListener('submit', function () {
+                setTimeout(renderProfileStats, 1500);
+            });
+            form.addEventListener('reset', function () {
+                setTimeout(renderProfileStats, 300);
+            });
+        }
 
         if (window.TimawaPresence && typeof window.TimawaPresence.subscribe === 'function') {
             window.TimawaPresence.subscribe(renderAll);

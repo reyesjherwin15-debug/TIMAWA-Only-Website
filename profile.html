@@ -1799,7 +1799,7 @@
         }
     </style>
     <link rel="stylesheet" href="mobile-nav.css?v=1.2.0" />
-    <link rel="stylesheet" href="ui-refresh.css?v=1.2.2" />
+    <link rel="stylesheet" href="ui-refresh.css?v=1.2.4" />
     <link rel="stylesheet" href="launch.css?v=1.9.7" />
 </head>
 <body>
@@ -2023,6 +2023,22 @@
                     </div>
                     <div id="heroLoveLife" class="lovelife-badge notset" style="display:none;">
                         <i class="fas fa-heart-broken"></i> Single
+                    </div>
+                </div>
+                <!-- Three real fields from the form below, kept in step by
+                     concept-widgets.js as they are typed. -->
+                <div class="profile-stats" id="profileStats">
+                    <div class="profile-stat">
+                        <span class="profile-stat-label">Birthday</span>
+                        <strong id="statBirthday">—</strong>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat-label">Location</span>
+                        <strong id="statLocation">—</strong>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat-label">Occupation</span>
+                        <strong id="statOccupation">—</strong>
                     </div>
                 </div>
             </div>
@@ -4132,6 +4148,8 @@
     <script src="visit-tracker.js"></script>
     <script src="public-profile.js?v=1.2.1"></script>
     <script src="mobile-nav.js?v=1.3.0"></script>
+    <script src="mobile-tabs.js?v=1.0.0" defer></script>
+    <script src="concept-widgets.js?v=1.0.1" defer></script>
 
     <!-- ═══ PWA runtime (service worker, install prompt, push) ═══ -->
     <script src="push-config.js"></script>

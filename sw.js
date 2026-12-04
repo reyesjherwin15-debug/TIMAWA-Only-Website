@@ -8,7 +8,7 @@
    Bump CACHE_VERSION whenever the shell files change.
    ========================================================================== */
 
-const CACHE_VERSION = 'v1.9.1';
+const CACHE_VERSION = 'v1.9.2';
 const SHELL_CACHE = `timawa-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `timawa-runtime-${CACHE_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 60;
@@ -44,6 +44,7 @@ const SHELL_ASSETS = [
     './quick-snap.js',
     './ui-refresh.css',
     './concept-widgets.js',
+    './mobile-tabs.js',
     './icons/icon-192.png',
     './icons/icon-512.png',
     './icons/badge-72.png',

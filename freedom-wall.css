@@ -405,20 +405,42 @@ html[data-timawa-mode="dark"] .fw-sheet.fw-sheet-note[data-c="6"] { --n1: #efd2b
 /* A note that carries a photo becomes a portrait card: the caption keeps
    two lines at the top and the picture fills everything below it as a
    roughly 4:3 preview, instead of the thin 30% strip it used to be. */
+/* The note is a column: name row, two-line caption, then the photo takes
+   whatever height is left. A long name can no longer push the photo onto
+   the text, because nothing is positioned on top of anything else. */
 .fw-note.has-img {
     aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 8px 8px;
+}
+
+.fw-note.has-img .fw-who {
+    flex: 0 0 auto;
+    margin-bottom: 5px;
+}
+
+.fw-note.has-img .fw-name {
+    min-width: 0;
 }
 
 .fw-note.has-img .fw-text {
+    flex: 0 0 auto;
     max-height: 34px;
+    line-height: 1.35;
     -webkit-line-clamp: 2;
+    margin-bottom: 6px;
 }
 
 .fw-note.has-img .fw-thumb {
-    left: 8px;
-    right: 8px;
-    top: 78px;
-    bottom: 8px;
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    flex: 1 1 auto;
+    min-height: 56px;
+    width: auto;
     height: auto;
     border-radius: 4px;
 }

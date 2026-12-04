@@ -757,7 +757,107 @@ body .highlights-carousel-slide .empty-state {
     padding: 24px 12px;
 }
 
-/* ---------- 10 · reduced motion ----------------------------------- */
+/* ---------- 10 · phone tab bar and profile stats ------------------
+   Additive only: the bar is a second navigation for phones (the burger
+   drawer stays), and the stat row is three read-outs under the profile
+   card. Both are filled by their own scripts; nothing here runs JS. */
+
+/* Desktop never shows the phone bar; the media query below turns it on. */
+body .tabbar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body .tabbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        background: color-mix(in srgb, var(--theme-nav-bg, var(--theme-card, #fff)) 92%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+        border-top: 1px solid color-mix(in srgb, var(--ui-line) 70%, transparent);
+    }
+
+    body .tabbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 46px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: .02em;
+        color: var(--ui-muted);
+        transition: color .16s ease, background .16s ease;
+    }
+
+    body .tabbar a i {
+        font-size: 16px;
+    }
+
+    body .tabbar a.active {
+        color: var(--ui-accent);
+        background: color-mix(in srgb, var(--ui-accent) 10%, transparent);
+    }
+
+    /* The assistant and QuickSnap buttons already float bottom-right. */
+    body .qs-fab,
+    body .tita-launcher {
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.modal-open .tabbar {
+        display: none;
+    }
+}
+
+body .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--ui-line) 65%, transparent);
+}
+
+body .profile-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body .profile-stat-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+}
+
+body .profile-stat strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ui-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 11 · reduced motion ----------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
     body .btn,
