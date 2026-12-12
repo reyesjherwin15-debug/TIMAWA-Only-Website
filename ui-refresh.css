@@ -735,12 +735,14 @@ body .rail-empty {
    the month cells lose 16 px of dead row height, and the empty
    highlights panel stops padding itself to twice its content. */
 
-body .hero {
+/* Home only. Games and Spin & Poll have their own .hero headers and
+   must not reserve the home page's image space. */
+body .hero#home {
     min-height: clamp(420px, 56vh, 620px);
 }
 
 @media (max-width: 900px) {
-    body .hero {
+    body .hero#home {
         min-height: 0;
         padding-top: 76px;
         padding-bottom: 24px;

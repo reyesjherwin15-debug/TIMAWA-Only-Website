@@ -1,8 +1,8 @@
 {
   "_readme": "The build that is live. pwa.js compares this with the build a device last applied; they differ only when a release needs the member to update, so nothing is shown otherwise. Bump 'version' with every release that changes the icon, the launch screen or the app shell. requiresReinstall:true means the installed icon/manifest changed (phones only re-read it on an app update). announceOnFirstRun:true also prompts devices that have never stored a version — use it when members who installed before this feature existed still need the change.",
-  "version": "1.10.63",
+  "version": "1.10.64",
   "requiresReinstall": false,
   "announceOnFirstRun": true,
-  "title": "Separate QuickSnap, brighter Today card, safer push",
-  "message": "QuickSnap and Tita Tima now keep separate corners, the Today card on Home is highlighted, and a push alert falls back to a simple card if one of its options is rejected."
+  "title": "No more empty hero on Games and Spin & Poll",
+  "message": "Games and Spin & Poll no longer open with a tall blank block, and Games now shows the same theme background as the rest of the app."
 }
