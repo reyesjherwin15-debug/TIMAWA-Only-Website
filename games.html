@@ -566,6 +566,12 @@
         .spy-row.spy { border-color: #ef4444; color: #ef4444; background: color-mix(in srgb, #ef4444 10%, transparent); }
         .spy-row .tag { margin-left: auto; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 900; }
 
+        .footer {
+            margin-top: 26px; padding: 24px 0 0; text-align: center;
+            color: var(--theme-text-dim, #888); font-size: 12.5px;
+            border-top: 1px solid var(--theme-border, #eef2f7);
+        }
+
         .toast {
             position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
             background: var(--theme-text, #1a1a2e); color: var(--theme-bg, #fff);
@@ -822,6 +828,10 @@
                 </div>
             </div>
         </section>
+
+        <footer class="footer">
+            <p>Made with ❤️ for the TIMAWA squad &copy; 2022</p>
+        </footer>
     </main>
 
     <div class="toast" id="toast" role="status"></div>

@@ -1,8 +1,8 @@
 {
   "_readme": "The build that is live. pwa.js compares this with the build a device last applied; they differ only when a release needs the member to update, so nothing is shown otherwise. Bump 'version' with every release that changes the icon, the launch screen or the app shell. requiresReinstall:true means the installed icon/manifest changed (phones only re-read it on an app update). announceOnFirstRun:true also prompts devices that have never stored a version — use it when members who installed before this feature existed still need the change.",
-  "version": "1.10.64",
+  "version": "1.10.65",
   "requiresReinstall": false,
   "announceOnFirstRun": true,
-  "title": "No more empty hero on Games and Spin & Poll",
-  "message": "Games and Spin & Poll no longer open with a tall blank block, and Games now shows the same theme background as the rest of the app."
+  "title": "Full page check: tighter layout, shared footer",
+  "message": "Games now ends with the same footer as the other pages, and the shared layout fixes from the last update are in this build."
 }
