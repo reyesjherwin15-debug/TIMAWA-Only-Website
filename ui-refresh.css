@@ -1043,27 +1043,28 @@ body .rail-empty::before {
     }
 }
 
-/* --- phones: QuickSnap clear of Tita and of the tab bar ----------- */
+/* --- QuickSnap: a note tucked into the right edge, above Tita ----- */
+
+/* One lane for both buttons: the assistant owns the bottom-right corner,
+   QuickSnap peeks out of the right edge above it, and the tab bar stays
+   clear on phones. The note keeps its tilt and slides out on hover. */
+body .qs-fab {
+    left: auto;
+    right: -14px;
+    bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
 
 @media (max-width: 768px) {
     body .qs-fab {
-        left: 12px;
-        right: auto;
-        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-        transform: rotate(6deg);
-        transform-origin: 50% 100%;
-    }
-
-    body .qs-fab:active {
-        transform: rotate(6deg) scale(.94);
+        right: -12px;
+        bottom: calc(150px + env(safe-area-inset-bottom, 0px));
     }
 }
 
 /* ---------- 13 · floating buttons and highlighted sections ---------
-   · QuickSnap and Tita Tima each get their own corner. On phones
-     QuickSnap sits bottom-left (clear of the assistant and the tab bar);
-     on tablet and desktop it stacks above the assistant with room for
-     the halo, so the two can never touch.
+   · QuickSnap peeks out of the right edge, above the Tita Tima button,
+     so the two never touch and the note stays slightly hidden until the
+     pointer reaches it. On phones it clears the tab bar as well.
    · "Here's what's coming up" becomes the loudest card on Home: accent
      top rule, tinted head and icon-led tiles that line up in a column
      instead of stacking an icon over three lines of text.
@@ -1074,18 +1075,6 @@ body .rail-empty::before {
    The panel marks itself with .open and never sets a body class. */
 body:has(#titaPanel.open) .qs-fab {
     display: none !important;
-}
-
-@media (min-width: 769px) {
-    body .qs-fab {
-        left: auto;
-        right: 18px;
-        bottom: calc(112px + env(safe-area-inset-bottom, 0px));
-    }
-
-    body .qs-fab:hover {
-        right: 24px;
-    }
 }
 
 body .today-card {
