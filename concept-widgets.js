@@ -103,6 +103,14 @@
         return 'in ' + days + ' days';
     }
 
+    /* The rail has no room for "in 156 days" beside a date, so the
+       countdown becomes a short pill and never wraps. */
+    function compactDays(days) {
+        if (days === 0) return 'today';
+        if (days === 1) return 'tomorrow';
+        return 'in ' + days + 'd';
+    }
+
     function shortDate(date) {
         return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
@@ -262,8 +270,9 @@
                         '<span class="rail-avatar">' + esc(initials(row.name)) + '</span>' +
                         '<span class="rail-person-info">' +
                             '<strong>' + esc(row.name) + '</strong>' +
-                            '<span>' + esc(shortDate(row.info.date)) + ' · ' + esc(daysLabel(row.info.days)) + '</span>' +
+                            '<span>' + esc(shortDate(row.info.date)) + '</span>' +
                         '</span>' +
+                        '<span class="rail-when">' + esc(compactDays(row.info.days)) + '</span>' +
                     '</a>';
                 }).join('');
             } else {

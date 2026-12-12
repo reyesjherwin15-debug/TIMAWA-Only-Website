@@ -8,7 +8,7 @@
    Bump CACHE_VERSION whenever the shell files change.
    ========================================================================== */
 
-const CACHE_VERSION = 'v1.9.2';
+const CACHE_VERSION = 'v1.9.4';
 const SHELL_CACHE = `timawa-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `timawa-runtime-${CACHE_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 60;
@@ -298,11 +298,13 @@ async function renderNotification(payload) {
         // `context` binds the notification to the screen that owns it
         // (chat:<uid>, event:<id>, ann:<type>) so the page can close it as
         // soon as the member arrives there, even without tapping.
-        data: Object.assign({
+        // Meta is spread first: a payload that also carries meta.url must not
+        // overwrite the normalised target, or a tap opens the wrong page.
+        data: Object.assign({}, data.meta || {}, {
             url: normalizeTarget(data.url),
             context: data.context || (data.meta && data.meta.context) || '',
             type: kind
-        }, data.meta || {})
+        })
     };
     // Actions, vibrate, badge, image and timestamp are Android/Chrome extras.
     // Safari on iOS renders only title, body, tag, data and the app icon, so
@@ -343,8 +345,18 @@ self.addEventListener('push', (event) => {
         try {
             await renderNotification(payload);
         } catch (err) {
-            // Permission can be revoked between subscription and delivery.
-            console.warn('[sw] push could not be displayed', err);
+            // One rejected option (image, actions, renotify) must not swallow the
+            // whole alert. Retry with the four fields every browser accepts.
+            console.warn('[sw] push could not be displayed, retrying simple', err);
+            try {
+                await self.registration.showNotification(clamp(payload.title || 'TIMAWA', 120), {
+                    body: clamp(payload.body || 'New activity from the squad.', 400),
+                    tag: 'timawa-simple',
+                    data: { url: normalizeTarget(payload.url), type: payload.type || '' }
+                });
+            } catch (fallbackErr) {
+                console.warn('[sw] simple push also failed', fallbackErr);
+            }
         }
     })());
 });

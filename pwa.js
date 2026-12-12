@@ -970,7 +970,13 @@
         // Only offer the self-test once this device is actually subscribed — it
         // proves the phone half (permission + service worker) without a sender.
         const testBtn = document.getElementById('pwaNotifTest');
-        if (testBtn) testBtn.style.display = current === 'enabled' ? '' : 'none';
+        // The self-test only needs permission and a worker, so it stays useful
+        // when the subscription is missing — that is exactly when a member
+        // needs to know whether the device half works.
+        const canTest = current === 'enabled' ||
+            (current === 'off' && typeof Notification !== 'undefined' &&
+             Notification.permission === 'granted');
+        if (testBtn) testBtn.style.display = canTest ? '' : 'none';
 
         if (current === 'needs-install') {
             // iPhone/iPad: push only exists inside the home-screen app, so the

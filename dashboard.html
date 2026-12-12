@@ -7466,7 +7466,7 @@
         }
     </style>
     <link rel="stylesheet" href="mobile-nav.css?v=1.2.0" />
-    <link rel="stylesheet" href="ui-refresh.css?v=1.2.4" />
+    <link rel="stylesheet" href="ui-refresh.css?v=1.4.0" />
     <link rel="stylesheet" href="tita-panel.css?v=2.3.0" />
     <link rel="stylesheet" href="quick-snap.css?v=3.5.0" />
     <link rel="stylesheet" href="launch.css?v=1.9.7" />
@@ -16214,14 +16214,18 @@ function startReplyTo(commentId, authorName) {
             const track = document.getElementById('highlightsTrack');
             const dotsContainer = document.getElementById('highlightsDots');
             stopHighlightsAutoplay();
+            const carousel = track.closest('.highlights-carousel-wrapper');
+            if (carousel) carousel.classList.toggle('is-empty', !items || items.length === 0);
 
             if (!items || items.length === 0) {
                 track.innerHTML = `
-                    <div class="highlights-carousel-slide single-item" style="display:flex;align-items:center;justify-content:center;padding:40px;min-height:250px;">
+                    <div class="highlights-carousel-slide single-item is-empty">
                         <div class="empty-highlights">
-                            <i class="fas fa-images"></i>
-                            <h3>No highlights yet</h3>
-                            <p>Share your favorite moments with the squad!</p>
+                            <span class="empty-highlights-icon"><i class="fas fa-images"></i></span>
+                            <div class="empty-highlights-text">
+                                <h3>No highlights yet</h3>
+                                <p>Share your favorite moments with the squad!</p>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -18231,8 +18235,8 @@ function startReplyTo(commentId, authorName) {
     <script src="push-config.js"></script>
     <script src="presence.js?v=1.0.0" defer></script>
     <script src="deep-links.js?v=1.0.3" defer></script>
-    <script src="pwa.js?v=1.5.14" defer></script>
+    <script src="pwa.js?v=1.5.15" defer></script>
     <script src="avatar-fallback.js?v=1.0.0" defer></script>
-    <script src="concept-widgets.js?v=1.0.1" defer></script>
+    <script src="concept-widgets.js?v=1.0.2" defer></script>
 </body>
 </html>

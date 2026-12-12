@@ -1,5 +1,5 @@
 /* ================================================================
-   ui-refresh.css — TIMAWA shared interface layer (v1.0.0)
+   ui-refresh.css — TIMAWA shared interface layer (v1.3.0)
 
    A single, theme-agnostic polish layer loaded after each page's own
    stylesheet. It never changes markup, never hides content and never
@@ -869,4 +869,296 @@ body .profile-stat strong {
     body .btn:active {
         transform: none;
     }
+}
+
+/* ---------- 12 · dashboard rhythm, stories tray, floating buttons --
+   Four measured fixes:
+
+   · The stories tray was a grid/flex item with `margin: 0 auto`, so it
+     shrank to its items (307 px on a 1440 screen) and centred itself
+     instead of spanning the column. It now runs the full width, starts
+     at the same left edge as the hero, and keeps one height whether or
+     not the squad has uploaded a story.
+   · An empty highlights carousel still drew both arrows, a dot and a
+     250 px placeholder, so it read as a large blank panel. The empty
+     slide is now a compact dashed strip with no carousel navigation.
+   · The right rail's cards share one heading rule, padding and row
+     rhythm; a birthday keeps its date beside the name and moves the
+     countdown into a pill instead of wrapping onto a second line.
+   · On phones QuickSnap moves to the bottom-left, clear of the Tita
+     Tima assistant, which stays bottom-right above the tab bar.
+   ---------------------------------------------------------------- */
+
+body .main-container > .st-row-mount,
+body .main-container > #storiesMount {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Home mounts the tray on <body>; give it the same 40 px gutter as the
+   Today card so the two left edges line up. */
+@media (min-width: 1024px) {
+    body > .st-row-mount {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+}
+
+body .st-row {
+    min-height: 112px;
+    align-items: flex-start;
+}
+
+/* An empty carousel is a single compact strip, not a blank stage. */
+body .highlights-carousel-wrapper.is-empty {
+    padding: 0;
+}
+
+body .highlights-carousel-wrapper.is-empty::before,
+body .highlights-carousel-wrapper.is-empty::after,
+body .highlights-carousel-wrapper.is-empty .highlights-carousel-btn,
+body .highlights-carousel-wrapper.is-empty .highlights-carousel-dots {
+    display: none;
+}
+
+body .highlights-carousel-slide.is-empty {
+    display: block;
+    padding: 0;
+}
+
+body .empty-highlights {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    text-align: left;
+    border: 1px dashed color-mix(in srgb, var(--ui-line) 95%, transparent);
+    border-radius: var(--ui-r-lg);
+    background: color-mix(in srgb, var(--ui-accent) 4%, transparent);
+}
+
+body .empty-highlights-icon {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+    color: var(--ui-accent);
+}
+
+body .empty-highlights-icon i {
+    font-size: 18px;
+}
+
+body .empty-highlights h3 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--ui-ink);
+}
+
+body .empty-highlights p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ui-muted);
+}
+
+body .dash-feed > .highlights-section {
+    margin-bottom: 22px;
+}
+
+/* --- the rail ---------------------------------------------------- */
+
+body .dash-rail {
+    gap: 12px;
+}
+
+body .rail-card {
+    padding: 14px 14px 12px;
+}
+
+body .rail-card h3 {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    letter-spacing: .09em;
+    border-bottom: 1px solid color-mix(in srgb, var(--ui-line) 70%, transparent);
+}
+
+body .rail-body {
+    display: flex;
+    flex-direction: column;
+}
+
+body .rail-person {
+    gap: 10px;
+}
+
+body .rail-person-info {
+    flex: 1 1 auto;
+}
+
+body .rail-when {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: var(--ui-accent);
+    background: color-mix(in srgb, var(--ui-accent) 9%, transparent);
+}
+
+body .rail-empty {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 2px 0 4px;
+}
+
+body .rail-empty::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ui-muted) 55%, transparent);
+}
+
+/* Keep the sticky rail inside a short window instead of clipping the
+   last card. */
+@media (min-width: 1100px) {
+    body .main-container:has(> .dash-rail) > .dash-rail {
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 2px;
+    }
+}
+
+/* --- phones: QuickSnap clear of Tita and of the tab bar ----------- */
+
+@media (max-width: 768px) {
+    body .qs-fab {
+        left: 12px;
+        right: auto;
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+        transform: rotate(6deg);
+        transform-origin: 50% 100%;
+    }
+
+    body .qs-fab:active {
+        transform: rotate(6deg) scale(.94);
+    }
+}
+
+/* ---------- 13 · floating buttons and highlighted sections ---------
+   · QuickSnap and Tita Tima each get their own corner. On phones
+     QuickSnap sits bottom-left (clear of the assistant and the tab bar);
+     on tablet and desktop it stacks above the assistant with room for
+     the halo, so the two can never touch.
+   · "Here's what's coming up" becomes the loudest card on Home: accent
+     top rule, tinted head and icon-led tiles that line up in a column
+     instead of stacking an icon over three lines of text.
+   ---------------------------------------------------------------- */
+
+/* While the assistant panel is open, QuickSnap sits on top of it (its
+   z-index is higher) and cannot be used. Hide it until the panel closes.
+   The panel marks itself with .open and never sets a body class. */
+body:has(#titaPanel.open) .qs-fab {
+    display: none !important;
+}
+
+@media (min-width: 769px) {
+    body .qs-fab {
+        left: auto;
+        right: 18px;
+        bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body .qs-fab:hover {
+        right: 24px;
+    }
+}
+
+body .today-card {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(22px, 2.8vw, 30px);
+    background:
+        radial-gradient(120% 150% at 0% 0%,
+            color-mix(in srgb, var(--ui-accent) 11%, transparent) 0%,
+            transparent 58%),
+        var(--theme-card, #ffffff);
+    border-color: color-mix(in srgb, var(--ui-accent) 24%, var(--ui-line));
+    box-shadow:
+        0 24px 48px -34px color-mix(in srgb, var(--ui-accent) 60%, transparent),
+        var(--ui-elev);
+}
+
+body .today-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+        var(--ui-accent) 0%,
+        color-mix(in srgb, var(--ui-accent) 30%, transparent) 100%);
+}
+
+body .today-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    margin-bottom: 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ui-accent) 13%, transparent);
+    color: var(--ui-accent);
+    letter-spacing: .1em;
+}
+
+body .today-tile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "icon label"
+        "icon value"
+        "icon note";
+    align-content: center;
+    column-gap: 12px;
+    row-gap: 1px;
+    min-height: 84px;
+    padding: 14px 16px;
+}
+
+body .today-icon {
+    grid-area: icon;
+    align-self: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 11px;
+}
+
+body .today-label { grid-area: label; min-width: 0; }
+body .today-value { grid-area: value; min-width: 0; }
+body .today-note { grid-area: note; min-width: 0; }
+
+body .today-tile:hover {
+    background: color-mix(in srgb, var(--ui-accent) 8%, var(--theme-card, #ffffff));
+    border-color: color-mix(in srgb, var(--ui-accent) 42%, transparent);
+}
+
+/* The rail cards get the same accent edge as the Home card, so "Up next",
+   "Birthdays soon" and "Online now" read as one highlighted group. */
+body .rail-card {
+    box-shadow:
+        inset 0 2px 0 color-mix(in srgb, var(--ui-accent) 28%, transparent),
+        var(--ui-elev);
 }
