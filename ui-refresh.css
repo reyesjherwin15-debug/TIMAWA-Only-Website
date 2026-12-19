@@ -1154,3 +1154,18 @@ body .rail-card {
         inset 0 2px 0 color-mix(in srgb, var(--ui-accent) 28%, transparent),
         var(--ui-elev);
 }
+
+/* Footer: one solid band at the very bottom of every page, like Home and
+   Profile. Full-bleed inside the page frame so short pages end cleanly. */
+body .footer {
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-left: max(24px, calc((100vw - 1180px) / 2));
+    padding-right: max(24px, calc((100vw - 1180px) / 2));
+    background: var(--theme-card, #ffffff);
+    color: var(--theme-text-dim, #888888);
+    border-top: 1px solid var(--theme-border, #eef2f7);
+}

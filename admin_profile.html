@@ -626,9 +626,11 @@ personal details, socials, appearance/theme picker, then Save / Reset.
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .footer {
-            max-width: 1200px; margin: 30px auto 0;
-            padding: 30px 40px; text-align: center;
+            box-sizing: border-box; width: 100vw; max-width: none;
+            margin: 30px calc(50% - 50vw) 0;
+            padding: 30px max(24px, calc((100vw - 1200px) / 2)); text-align: center;
             color: var(--theme-text-dim, var(--admin-text-dim)); font-size: 13px;
+            background: var(--theme-card, var(--admin-card));
             border-top: 1px solid var(--theme-border, var(--admin-border));
         }
 
