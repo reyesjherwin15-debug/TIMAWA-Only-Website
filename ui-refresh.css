@@ -771,7 +771,8 @@ body .tabbar {
 
 @media (max-width: 768px) {
     body {
-        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        /* tab bar is 46 px item + 12 px padding + 1 px border = 59 px */
+        padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px));
     }
 
     body .tabbar {
