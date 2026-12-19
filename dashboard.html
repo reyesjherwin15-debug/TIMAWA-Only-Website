@@ -1777,7 +1777,9 @@
         body.chat-fullscreen-active .navbar,
         body.chat-fullscreen-active .tita-launcher,
         body.chat-fullscreen-active .tita-panel,
-        body.chat-fullscreen-active .footer {
+        body.chat-fullscreen-active .footer,
+        body.chat-fullscreen-active .tabbar,
+        body.chat-fullscreen-active .qs-fab {
             display: none !important;
         }
 
@@ -6268,7 +6270,7 @@
             }
 
             .chat-input-wrap {
-                padding: 8px 10px 12px;
+                padding: 8px 10px calc(12px + env(safe-area-inset-bottom, 0px));
                 flex-shrink: 0;
                 background: var(--theme-card);
                 border-top: 1px solid var(--theme-border);
